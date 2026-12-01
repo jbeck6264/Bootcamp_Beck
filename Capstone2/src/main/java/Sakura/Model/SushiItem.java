@@ -15,8 +15,7 @@ public class SushiItem implements Product {
 
     private ArrayList<Topping> toppings;
 
-    public SushiItem(SushiType sushiType, SushiSize sushisize,
-                     SpecialOptions specialOptions) {
+    public SushiItem(SushiType sushiType, SushiSize sushisize) {
         this.sushiType = sushiType;
         this.sushisize = sushisize;
         this.specialOptions = specialOptions;

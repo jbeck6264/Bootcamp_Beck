@@ -14,7 +14,7 @@ public class PricingService {
         switch (size){
             case SMALL : return new BigDecimal("8.50");
             case MEDIUM : return new BigDecimal("10.50");
-            case LARGE : return new BigDecimal("13.50");
+            case LARGE : return new BigDecimal("12.50");
             default :
                 return BigDecimal.ZERO;
         }
