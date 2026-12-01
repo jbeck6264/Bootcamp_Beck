@@ -1,9 +1,8 @@
 package Sakura.Enums;
 
-public enum ToppingCatergory {
+public enum ToppingCategory {
     MEAT,
     VEGETABLES,
     SAUCES,
     SEASONAL
-
 }

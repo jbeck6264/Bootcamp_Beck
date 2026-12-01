@@ -1,7 +1,10 @@
 package Sakura.UI;
 
+import Sakura.Enums.ToppingCategory;
 import Sakura.Model.SushiItem;
+import Sakura.Model.Topping;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 import static Sakura.UI.ConsoleColors.*;
@@ -134,7 +137,7 @@ public class SushiScreen {
         return scanner.nextInt();
     }
 
-    public int displayMeatMenu(){
+    public int displayMeatMenu() {
         System.out.println();
         System.out.println(PINK + BOLD);
 
@@ -153,7 +156,7 @@ public class SushiScreen {
 
     }
 
-    public int displaySauceMenu(){
+    public int displaySauceMenu() {
 
         System.out.println();
 
@@ -176,7 +179,7 @@ public class SushiScreen {
         return scanner.nextInt();
     }
 
-    public int displaySpecialOptions(){
+    public int displaySpecialOptions() {
 
         System.out.println();
 
@@ -209,6 +212,7 @@ public class SushiScreen {
 
         return scanner.nextInt();
     }
+
     public int displayRemoveTopping() {
 
         System.out.println();
@@ -222,6 +226,7 @@ public class SushiScreen {
 
         return scanner.nextInt();
     }
+
     public int finishCustomization() {
 
         System.out.println();
@@ -299,19 +304,173 @@ public class SushiScreen {
             switch (choice) {
 
                 case 1:
-                    System.out.println("Regular toppings selected.");
+                    int regularChoice = displayRegularToppings();
+
+                    switch (regularChoice) {
+                        case 1:
+                            sushiItem.addTopping(new Topping(
+                                "Avocado",
+                                ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"), 1));
+                            break;
+
+                        case 2:
+                            sushiItem.addTopping(new Topping(
+                                "Cucumber", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 3:
+                            sushiItem.addTopping(new Topping(
+                                "Carrots", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 4:
+                            sushiItem.addTopping(new Topping(
+                                "Green Onions", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 5:
+                            sushiItem.addTopping(new Topping(
+                                "Sesame Seeds", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 6:
+                            sushiItem.addTopping(new Topping(
+                                "Seaweed", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 7:
+                            sushiItem.addTopping(new Topping(
+                                "Cream Cheese", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 8:
+                            sushiItem.addTopping(new Topping(
+                                "Jalapenos", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 9:
+                            sushiItem.addTopping(new Topping(
+                                "Crispy Onions", ToppingCategory.VEGETABLES,
+                                new java.math.BigDecimal("0.00"),
+                                1));
+                            break;
+
+                        case 0:
+                            break;
+
+                        default:
+                            System.out.println("Invalid topping selection.");
+                    }
                     break;
 
                 case 2:
-                    System.out.println("Meat and protein selected.");
+                    int meatChoice = displayMeatMenu();
+
+                    switch (meatChoice) {
+                        case 1:
+                            sushiItem.addTopping(new Topping(
+                                "Chicken",
+                                ToppingCategory.MEAT,
+                                new java.math.BigDecimal("0.00"),
+                                1
+                            ));
+                            break;
+
+                        case 2:
+                            sushiItem.addTopping(new Topping(
+                                "Beef",
+                                ToppingCategory.MEAT,
+                                new java.math.BigDecimal("0.00"),
+                                1
+                            ));
+                            break;
+
+                        case 3:
+                            sushiItem.addTopping(new Topping(
+                                "Lamb",
+                                ToppingCategory.MEAT,
+                                new java.math.BigDecimal("0.00"),
+                                1
+                            ));
+                            break;
+
+                        case 4:
+                            sushiItem.addTopping(new Topping(
+                                "Ox",
+                                ToppingCategory.MEAT,
+                                new java.math.BigDecimal("0.00"),
+                                1
+                            ));
+                            break;
+
+                        case 0:
+                            break;
+
+                        default:
+                            System.out.println("Invalid meat selection.");
+                    }
                     break;
 
                 case 3:
-                    System.out.println("Premium seafood selected.");
+                    int premiumChoice = displayPremiumToppings();
+
+                    String seafoodName = "";
+
+                    switch (premiumChoice) {
+                        case 1: seafoodName = "Tuna"; break;
+                        case 2: seafoodName = "Salmon"; break;
+                        case 3: seafoodName = "Shrimp"; break;
+                        case 4: seafoodName = "Crab"; break;
+                        case 0: break;
+                        default:
+                            System.out.println("Invalid seafood selection.");
+                    }
+
+                    if (!seafoodName.isEmpty()) {
+                        sushiItem.addTopping(new Topping(
+                            seafoodName, ToppingCategory.SEASONAL,
+                            new java.math.BigDecimal("0.00"), 1));
+                    }
                     break;
 
                 case 4:
-                    System.out.println("Sauces and condiments selected.");
+                    int sauceChoice = displaySauceMenu();
+
+                    String sauceName = "";
+
+                    switch (sauceChoice) {
+                        case 1: sauceName = "Spicy Mayo"; break;
+                        case 2: sauceName = "Eel Sauce"; break;
+                        case 3: sauceName = "Soy Sauce"; break;
+                        case 4: sauceName = "Teriyaki"; break;
+                        case 5: sauceName = "Wasabi"; break;
+                        case 6: sauceName = "Ginger"; break;
+                        case 7: sauceName = "Yum Yum Sauce"; break;
+                        case 0: break;
+                        default:
+                            System.out.println("Invalid sauce selection.");
+                    }
+
+                    if (!sauceName.isEmpty()) {
+                        sushiItem.addTopping(new Topping(
+                            sauceName, ToppingCategory.SAUCES,
+                            new java.math.BigDecimal("0.00"), 1));
+                    }
                     break;
 
                 case 5:
@@ -323,7 +482,26 @@ public class SushiScreen {
                     break;
 
                 case 7:
-                    System.out.println("Special preparation selected.");
+                    int specialChoice = displaySpecialOptions();
+
+                    switch (specialChoice) {
+                        case 1:
+                            sushiItem.setSpecialOptions(
+                                Sakura.Enums.SpecialOptions.ROLLED_SUSHI);
+                            break;
+                        case 2:
+                            sushiItem.setSpecialOptions(
+                                Sakura.Enums.SpecialOptions.RAW_SUSHI);
+                            break;
+                        case 3:
+                            sushiItem.setSpecialOptions(
+                                Sakura.Enums.SpecialOptions.PRESSED_SUSHI);
+                            break;
+                        case 0:
+                            break;
+                        default:
+                            System.out.println("Invalid preparation selection.");
+                    }
                     break;
 
                 case 8:

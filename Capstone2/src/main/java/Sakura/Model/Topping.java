@@ -1,17 +1,17 @@
 package Sakura.Model;
 
-import Sakura.Enums.ToppingCatergory;
+import Sakura.Enums.ToppingCategory;
 import java.math.BigDecimal;
 
 public class Topping {
 
     private String name;
-    private ToppingCatergory category;
+    private ToppingCategory category;
     private BigDecimal price;
     private int quantity;
 
     public Topping(String name,
-                   ToppingCatergory category, BigDecimal price, int quantity) {
+                   ToppingCategory category, BigDecimal price, int quantity) {
         this.name = name;
         this.category = category;
         this.price = price;
@@ -22,7 +22,7 @@ public class Topping {
         return name;
     }
 
-    public ToppingCatergory getCategory() {
+    public ToppingCategory getCategory() {
         return category;
     }
 

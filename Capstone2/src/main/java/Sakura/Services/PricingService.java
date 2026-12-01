@@ -19,6 +19,23 @@ public class PricingService {
                 return BigDecimal.ZERO;
         }
     }
+    public BigDecimal getProteinToppingPrice(SushiSize size) {
+
+        switch (size) {
+            case SMALL:
+                return new BigDecimal("1.50");
+
+            case MEDIUM:
+                return new BigDecimal("2.00");
+
+            case LARGE:
+                return new BigDecimal("2.50");
+
+            default:
+                return BigDecimal.ZERO;
+        }
+    }
+
     public BigDecimal getSpecialOptionPrice(SpecialOptions option){
 
         switch(option){
@@ -26,7 +43,7 @@ public class PricingService {
 
             case PRESSED_SUSHI : return new BigDecimal("2.50");
 
-            case ROLLING_SUSHI : return new BigDecimal("2.50");
+            case ROLLED_SUSHI: return new BigDecimal("2.50");
 
             default:
                 return BigDecimal.ZERO;
