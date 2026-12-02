@@ -1,6 +1,8 @@
 
 package Sakura;
 
+import Sakura.Model.Drink;
+import Sakura.Model.MainSide;
 import Sakura.Model.Order;
 import Sakura.Services.OrderService;
 import Sakura.Services.ReceiptService;
@@ -80,11 +82,11 @@ public class POSApp {
                     break;
 
                 case 2:
-                    System.out.println("Drink menu coming next!");
+                    addDrinkToOrder();
                     break;
 
                 case 3:
-                    System.out.println("Side menu coming next!");
+                    addSideToOrder();
                     break;
 
                 case 4:
@@ -103,4 +105,103 @@ public class POSApp {
             }
         }
     }
+    private void addDrinkToOrder() {
+
+        int choice = drinkScreen.displayMenu();
+
+        if (choice == 0) {
+            return;
+        }
+
+        Sakura.Enums.DrinkFlavor flavor;
+
+        switch (choice) {
+            case 1: flavor = Sakura.Enums.DrinkFlavor.WATER; break;
+            case 2: flavor = Sakura.Enums.DrinkFlavor.SPRITE; break;
+            case 3: flavor = Sakura.Enums.DrinkFlavor.COKE; break;
+            case 4: flavor = Sakura.Enums.DrinkFlavor.DIET_COKE; break;
+            case 5: flavor = Sakura.Enums.DrinkFlavor.DR_PEPPER; break;
+            case 6: flavor = Sakura.Enums.DrinkFlavor.DIET_DRPEPPER; break;
+            case 7: flavor = Sakura.Enums.DrinkFlavor.FANTA; break;
+            case 8: flavor = Sakura.Enums.DrinkFlavor.LEMONADE; break;
+            case 9: flavor = Sakura.Enums.DrinkFlavor.GREEN_TEA; break;
+            case 10: flavor = Sakura.Enums.DrinkFlavor.SWEET_TEA; break;
+
+            case 11: flavor = Sakura.Enums.DrinkFlavor.SAKE; break;
+            case 12: flavor = Sakura.Enums.DrinkFlavor.HOT_SAKE; break;
+            case 13: flavor = Sakura.Enums.DrinkFlavor.PLUM_WINE; break;
+            case 14: flavor = Sakura.Enums.DrinkFlavor.JAPANESE_BEER; break;
+            case 15: flavor = Sakura.Enums.DrinkFlavor.ASAHI_BEER; break;
+            case 16: flavor = Sakura.Enums.DrinkFlavor.HOUSE_RED_WINE; break;
+            case 17: flavor = Sakura.Enums.DrinkFlavor.HOUSE_WHITE_WINE; break;
+            case 18: flavor = Sakura.Enums.DrinkFlavor.MANGO_SAKE_COCKTAIL; break;
+
+            default:
+                System.out.println("Invalid drink selection.");
+                return;
+        }
+
+        boolean alcoholic = choice >= 11;
+
+        if (alcoholic && !drinkScreen.verifyAlcoholPurchase()) {
+            return;
+        }
+
+        int sizeChoice = drinkScreen.selectSize();
+
+        Sakura.Enums.DrinkSize size;
+
+        switch (sizeChoice) {
+            case 1: size = Sakura.Enums.DrinkSize.SMALL; break;
+            case 2: size = Sakura.Enums.DrinkSize.MEDIUM; break;
+            case 3: size = Sakura.Enums.DrinkSize.LARGE; break;
+            default:
+                System.out.println("Invalid size.");
+                return;
+        }
+
+        Sakura.Enums.DrinkCategory category = alcoholic
+            ? Sakura.Enums.DrinkCategory.ALCOHOLIC
+            : Sakura.Enums.DrinkCategory.NON_ALCOHOLIC;
+
+        Drink drink = new Drink(category, size, flavor);
+        orderService.addProduct(order, drink);
+
+        System.out.println("Drink added to your order!");
+        System.out.println("Price: $" + drink.getPrice());
+    }
+
+    private void addSideToOrder() {
+
+        int choice = sideScreen.displayMenu();
+
+        Sakura.Enums.SideType sideType;
+
+        switch (choice) {
+            case 1:
+                sideType = Sakura.Enums.SideType.MISO_SOUP;
+                break;
+            case 2:
+                sideType = Sakura.Enums.SideType.DUMPLINGS;
+                break;
+            case 3:
+                sideType = Sakura.Enums.SideType.SEAWEED_SALAD;
+                break;
+            case 4:
+                sideType = Sakura.Enums.SideType.SPRING_ROLLS;
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Invalid side selection.");
+                return;
+        }
+
+        MainSide side = new MainSide(sideType);
+        orderService.addProduct(order, side);
+
+        System.out.println("Side added to your order!");
+        System.out.println("Price: $" + side.getPrice());
+    }
+
 }

@@ -58,11 +58,11 @@ public class PricingService {
     public BigDecimal getDrinkBasePrice(DrinkSize size){
         switch (size){
             case SMALL :
-                return new BigDecimal("2.00");
-            case MEDIUM :
                 return new BigDecimal("3.00");
+            case MEDIUM :
+                return new BigDecimal("5.50");
             case LARGE :
-                return new BigDecimal("4.00");
+                return new BigDecimal("7.00");
             default :
                 return BigDecimal.ZERO;
 

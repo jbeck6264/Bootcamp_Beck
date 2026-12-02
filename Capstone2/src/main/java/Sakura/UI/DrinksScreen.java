@@ -38,19 +38,19 @@ public class DrinksScreen {
         System.out.println("  [7] Fanta");
         System.out.println("  [8] Lemonade");
         System.out.println("  [9] Green Tea");
-        System.out.println("  [10] Sweet Tea");
+        System.out.println("  [11] Sweet Tea");
         System.out.println();
         System.out.println(PINK + BOLD + "  ❀ ~ ~ ~ ALCOHOLIC DRINKS - 21+ ONLY ~ ~ ~ ❀");
 
         System.out.println(WHITE);
-        System.out.println("  [10] Japanese Sake");
-        System.out.println("  [11] Hot Sake");
-        System.out.println("  [12] Plum Wine");
-        System.out.println("  [13] Asahi Beer");
-        System.out.println("  [14] Sapporo Beer");
-        System.out.println("  [15] House Red Wine");
-        System.out.println("  [16] House White Wine");
-        System.out.println("  [17] Mango Sake Cocktail");
+        System.out.println("  [12] Japanese Sake");
+        System.out.println("  [13] Hot Sake");
+        System.out.println("  [14] Plum Wine");
+        System.out.println("  [15] Asahi Beer");
+        System.out.println("  [16] Sapporo Beer");
+        System.out.println("  [17] House Red Wine");
+        System.out.println("  [18] House White Wine");
+        System.out.println("  [19] Mango Sake Cocktail");
 
         System.out.println(PINK);
         System.out.println("       ✿  ❀  ✿  ❀  ✿  ❀  ✿");

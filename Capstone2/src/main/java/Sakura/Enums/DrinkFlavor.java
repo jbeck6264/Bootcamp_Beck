@@ -12,6 +12,7 @@ public enum DrinkFlavor {
     FANTA,
     LEMONADE,
     GREEN_TEA,
+    SWEET_TEA,
 
     //ALCOHOLIC
     SAKE,
@@ -19,5 +20,8 @@ public enum DrinkFlavor {
     JAPANESE_BEER,
     HOUSE_WINE,
     MANGO_SAKE_COCKTAIL,
-    PLUM_WINE
+    PLUM_WINE,
+    ASAHI_BEER,
+    HOUSE_RED_WINE,
+    HOUSE_WHITE_WINE
 }

@@ -477,11 +477,64 @@ public class SushiScreen {
                     break;
 
                 case 5:
-                    System.out.println("Extra toppings selected.");
+                    if (sushiItem.getToppings().isEmpty()) {
+                        System.out.println("Add a topping before requesting an extra portion.");
+                    } else {
+                        System.out.println("\nCURRENT TOPPINGS");
+
+                        for (int i = 0; i < sushiItem.getToppings().size(); i++) {
+                            Topping topping = sushiItem.getToppings().get(i);
+
+                            System.out.println((i + 1) + ". "
+                                + topping.getName()
+                                + " (Quantity: " + topping.getQuantity() + ")");
+                        }
+
+                        System.out.print("Choose a topping for an extra portion: ");
+                        int extraChoice = scanner.nextInt();
+
+                        if (extraChoice >= 1 &&
+                            extraChoice <= sushiItem.getToppings().size()) {
+
+                            Topping selectedTopping =
+                                sushiItem.getToppings().get(extraChoice - 1);
+
+                            selectedTopping.setQuantity(
+                                selectedTopping.getQuantity() + 1
+                            );
+
+                            System.out.println("Extra portion added!");
+                        } else {
+                            System.out.println("Invalid topping selection.");
+                        }
+                    }
                     break;
 
                 case 6:
-                    System.out.println("Remove topping selected.");
+                    if (sushiItem.getToppings().isEmpty()) {
+                        System.out.println("There are no toppings to remove.");
+                    } else {
+                        System.out.println("Current toppings:");
+
+                        for (int i = 0; i < sushiItem.getToppings().size(); i++) {
+                            System.out.println((i + 1) + ". " +
+                                sushiItem.getToppings().get(i).getName());
+                        }
+
+                        System.out.println("Choose a topping number to remove:");
+                        int removeChoice = scanner.nextInt();
+
+                        if (removeChoice >= 1 &&
+                            removeChoice <= sushiItem.getToppings().size()) {
+
+                            Topping topping = sushiItem.getToppings().get(removeChoice - 1);
+                            sushiItem.removeTopping(topping);
+
+                            System.out.println("Topping removed!");
+                        } else {
+                            System.out.println("Invalid topping selection.");
+                        }
+                    }
                     break;
 
                 case 7:
@@ -515,5 +568,12 @@ public class SushiScreen {
                     System.out.println("Invalid selection.");
             }
         }
+
+        order.addProduct(sushiItem);
+
+        System.out.println();
+        System.out.println(GREEN + BOLD + "Sushi added to your order!" + RESET);
+        System.out.println("Item: " + sushiItem.getName());
+        System.out.println("Price: $" + sushiItem.getPrice());
     }
 }
