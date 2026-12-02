@@ -91,7 +91,24 @@ public class POSApp {
 
                 case 4:
                     checkoutScreen.displayOrder(order);
-                    System.out.println("Checkout will be connected next!");
+
+                    if (!orderService.canCheckout(order)) {
+                        System.out.println("Your order cannot be checked out yet.");
+                        break;
+                    }
+
+                    int checkoutChoice = checkoutScreen.displayConfirmationMenu();
+
+                    if (checkoutChoice == 1) {
+                        receiptService.saveReceipt(order);
+                        System.out.println("Thank you for ordering at Sakura Sushi House!");
+                        ordering = false;
+                    } else if (checkoutChoice == 0) {
+                        System.out.println("Returning to your order.");
+                    } else {
+                        System.out.println("Invalid option.");
+                    }
+
                     break;
 
                 case 0:

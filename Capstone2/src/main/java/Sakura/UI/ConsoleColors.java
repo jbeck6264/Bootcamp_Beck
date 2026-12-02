@@ -8,6 +8,5 @@ public class ConsoleColors {
     public static final String WHITE = "\u001B[97m";
     public static final String RED = "\u001B[91m";
     public static final String GREEN = "\u001B[92m";
-    public static final String CYAN = "\u001B[96m";
     public static final String BOLD = "\u001B[1m";
 }

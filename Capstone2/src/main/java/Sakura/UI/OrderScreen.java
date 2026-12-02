@@ -27,7 +27,7 @@ public class OrderScreen {
             System.out.println("       ❀ ~ ~ ~ YOUR ORDER ~ ~ ~ ❀");
 
             System.out.println(PINK);
-            System.out.println("       ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿");
+            System.out.println("       ✿  ❀  ✿  ❀  ✿  ❀  ✿  ❀  ✿");
 
             System.out.println(WHITE);
             System.out.println("       [1] Add Sushi Item");
@@ -37,7 +37,7 @@ public class OrderScreen {
             System.out.println("       [0] Cancel Order");
 
             System.out.println(PINK);
-            System.out.println("       ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿");
+            System.out.println("       ✿  ❀  ✿  ❀  ✿  ❀  ✿  ❀  ✿");
 
             System.out.print(WHITE + "       Select an option: " + RESET);
 

@@ -11,14 +11,14 @@ import java.util.ArrayList;
 public class SushiItem implements Product {
 
     private SushiType sushiType;
-    private SushiSize sushisize;
+    private SushiSize sushiSize;
     private SpecialOptions specialOptions;
 
     private ArrayList<Topping> toppings;
 
     public SushiItem(SushiType sushiType, SushiSize sushisize) {
         this.sushiType = sushiType;
-        this.sushisize = sushisize;
+        this.sushiSize = sushisize;
         this.specialOptions = SpecialOptions.ROLLED_SUSHI;
         this.toppings = new ArrayList<>();
     }
@@ -47,7 +47,7 @@ public class SushiItem implements Product {
     }
 
     public SushiSize getSushisize() {
-        return sushisize;
+        return sushiSize;
     }
 
     public void setSpecialOptions(SpecialOptions specialOptions) {
@@ -59,14 +59,15 @@ public class SushiItem implements Product {
 
     @Override
     public String getName() {
-        return sushisize + "" + sushiType;
+        return sushiSize.toString().toLowerCase() + " "
+            + sushiType.toString().replace("_", " ");
     }
 
     @Override
     public BigDecimal getPrice() {
         PricingService pricingService = new PricingService();
 
-        BigDecimal total = pricingService.getSushiBasePrice(sushisize);
+        BigDecimal total = pricingService.getSushiBasePrice(sushiSize);
 
         total = total.add(
             pricingService.getSpecialOptionPrice(specialOptions)
@@ -81,6 +82,6 @@ public class SushiItem implements Product {
 
     @Override
     public String getDescription() {
-        return getName() + "with" + toppings.size() + "topping choices";
+        return getName() + " with " + toppings.size() + " topping choices";
     }
 }

@@ -1,7 +1,9 @@
 package Sakura.Services;
+import Sakura.Model.SushiItem;
+import Sakura.Model.Drink;
+import Sakura.Model.MainSide;
+import Sakura.Model.*;
 
-import Sakura.Model.Order;
-import Sakura.Model.Product;
 import java.math.BigDecimal;
 
 public class OrderService {
@@ -14,8 +16,23 @@ public class OrderService {
         order.removeProduct(product);
     }
 
-    public boolean canCheckout(Order order){
-        return!order.isEmpty();
+    public boolean canCheckout(Order order) {
+
+        boolean hasSushi = false;
+        boolean hasDrinkOrSide = false;
+
+        for (Product product : order.getProducts()) {
+
+            if (product instanceof SushiItem) {
+                hasSushi = true;
+            }
+
+            if (product instanceof Drink || product instanceof MainSide) {
+                hasDrinkOrSide = true;
+            }
+        }
+
+        return hasSushi || hasDrinkOrSide;
     }
 
     public void cancelOrder(Order order){

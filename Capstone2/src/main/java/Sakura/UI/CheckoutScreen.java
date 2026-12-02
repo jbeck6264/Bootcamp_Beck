@@ -4,6 +4,8 @@ import Sakura.Model.Order;
 import Sakura.Model.Product;
 import Sakura.Services.OrderService;
 import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import static Sakura.UI.ConsoleColors.*;
 
@@ -23,6 +25,12 @@ public class CheckoutScreen {
         System.out.println("          SAKURA SUSHI HOUSE");
         System.out.println("       ✿  ❀  ✿  ❀  ✿  ❀  ✿");
 
+        LocalDateTime now = LocalDateTime.now();
+
+        DateTimeFormatter formatter =
+            DateTimeFormatter.ofPattern("MMMM dd, yyyy  |  hh:mm a");
+
+        System.out.println(WHITE + "       " + now.format(formatter) + RESET);
         System.out.println(GOLD + BOLD);
         System.out.println("✿══════❀══════✿══════❀══════✿══════❀");
         System.out.println("           ORDER SUMMARY");
@@ -36,10 +44,12 @@ public class CheckoutScreen {
             OrderService orderService = new OrderService();
 
             for (Product product : order.getProducts()) {
-                System.out.println("  " + product.getName());
+
+                System.out.println(WHITE + "  ITEM: " + product.getName() + RESET);
+
                 System.out.println("  " + product.getDescription());
 
-                System.out.println("  Price: $" +
+                System.out.printf("  PRICE: $%s%n",
                     product.getPrice().setScale(2,
                         java.math.RoundingMode.HALF_UP));
 
@@ -57,7 +67,7 @@ public class CheckoutScreen {
         }
 
         System.out.println(PINK);
-        System.out.println("       ✿  ❀  ✿  ❀  ✿  ❀  ✿");
+        System.out.println("      ✿  ❀  ✿  ❀  ✿  ❀  ✿  ❀  ✿");
         System.out.println(RESET);
     }
 

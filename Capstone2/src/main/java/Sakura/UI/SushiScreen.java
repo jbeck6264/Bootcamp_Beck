@@ -560,7 +560,7 @@ public class SushiScreen {
                     }
                     break;
 
-                case 8:
+                case 0:
                     customizing = false;
                     break;
 
