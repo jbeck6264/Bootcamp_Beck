@@ -3,6 +3,7 @@ package Sakura.UI;
 import Sakura.Enums.ToppingCategory;
 import Sakura.Model.SushiItem;
 import Sakura.Model.Topping;
+import Sakura.Services.PricingService;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
@@ -295,6 +296,8 @@ public class SushiScreen {
 
         SushiItem sushiItem = new SushiItem(sushiType, sushiSize);
 
+        PricingService pricingService = new PricingService();
+
         boolean customizing = true;
 
         while (customizing) {
@@ -386,7 +389,7 @@ public class SushiScreen {
                             sushiItem.addTopping(new Topping(
                                 "Chicken",
                                 ToppingCategory.MEAT,
-                                new java.math.BigDecimal("0.00"),
+                                pricingService.getProteinToppingPrice(sushiSize),
                                 1
                             ));
                             break;
@@ -395,7 +398,7 @@ public class SushiScreen {
                             sushiItem.addTopping(new Topping(
                                 "Beef",
                                 ToppingCategory.MEAT,
-                                new java.math.BigDecimal("0.00"),
+                                pricingService.getProteinToppingPrice(sushiSize),
                                 1
                             ));
                             break;
@@ -404,7 +407,7 @@ public class SushiScreen {
                             sushiItem.addTopping(new Topping(
                                 "Lamb",
                                 ToppingCategory.MEAT,
-                                new java.math.BigDecimal("0.00"),
+                                pricingService.getProteinToppingPrice(sushiSize),
                                 1
                             ));
                             break;
@@ -413,7 +416,7 @@ public class SushiScreen {
                             sushiItem.addTopping(new Topping(
                                 "Ox",
                                 ToppingCategory.MEAT,
-                                new java.math.BigDecimal("0.00"),
+                                pricingService.getProteinToppingPrice(sushiSize),
                                 1
                             ));
                             break;
@@ -444,7 +447,7 @@ public class SushiScreen {
                     if (!seafoodName.isEmpty()) {
                         sushiItem.addTopping(new Topping(
                             seafoodName, ToppingCategory.SEASONAL,
-                            new java.math.BigDecimal("0.00"), 1));
+                            pricingService.getProteinToppingPrice(sushiSize), 1));
                     }
                     break;
 

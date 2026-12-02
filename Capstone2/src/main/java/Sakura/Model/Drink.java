@@ -3,6 +3,7 @@ package Sakura.Model;
 import Sakura.Enums.DrinkCategory;
 import Sakura.Enums.DrinkFlavor;
 import Sakura.Enums.DrinkSize;
+import Sakura.Services.PricingService;
 
 import java.math.BigDecimal;
 
@@ -37,7 +38,9 @@ public class Drink implements Product {
 
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        PricingService pricingService = new PricingService();
+
+        return pricingService.getDrinkBasePrice(size);
     }
 
     @Override

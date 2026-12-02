@@ -1,7 +1,7 @@
 package Sakura.Model;
 
 import Sakura.Enums.SideType;
-
+import Sakura.Services.PricingService;
 import java.math.BigDecimal;
 
 public class MainSide implements Product{
@@ -22,7 +22,9 @@ public class MainSide implements Product{
 
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        PricingService pricingService = new PricingService();
+
+        return pricingService.getSidePrice();
     }
 
     @Override

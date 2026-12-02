@@ -41,9 +41,9 @@ public class PricingService {
         switch(option){
             case RAW_SUSHI : return new BigDecimal("2.50");
 
-            case PRESSED_SUSHI : return new BigDecimal("2.50");
+            case PRESSED_SUSHI : return new BigDecimal("2.00");
 
-            case ROLLED_SUSHI: return new BigDecimal("2.50");
+            case ROLLED_SUSHI : return BigDecimal.ZERO;
 
             default:
                 return BigDecimal.ZERO;

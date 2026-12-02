@@ -3,6 +3,7 @@ package Sakura.Model;
 import Sakura.Enums.SushiType;
 import Sakura.Enums.SushiSize;
 import Sakura.Enums.SpecialOptions;
+import Sakura.Services.PricingService;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -52,6 +53,9 @@ public class SushiItem implements Product {
     public void setSpecialOptions(SpecialOptions specialOptions) {
         this.specialOptions = specialOptions;
     }
+    public SpecialOptions getSpecialOptions() {
+        return specialOptions;
+    }
 
     @Override
     public String getName() {
@@ -60,7 +64,19 @@ public class SushiItem implements Product {
 
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        PricingService pricingService = new PricingService();
+
+        BigDecimal total = pricingService.getSushiBasePrice(sushisize);
+
+        total = total.add(
+            pricingService.getSpecialOptionPrice(specialOptions)
+        );
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getTotalPrice());
+        }
+
+        return total;
     }
 
     @Override
