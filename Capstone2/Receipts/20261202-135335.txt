@@ -1,0 +1,50 @@
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+          SAKURA SUSHI HOUSE
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+
+          FRESH ROLLS • FINE FLAVORS
+
+   ✿ ━━━━━━━━━━━━━━━━━━━━━━━━━ ✿
+             ORDER RECEIPT
+   ✿ ━━━━━━━━━━━━━━━━━━━━━━━━━ ✿
+
+Date: 12/02/2026
+Time: 01:53 PM
+
+   ✿ ━━━━━━━━━━━━━━━━━━━━━━━━━ ✿
+
+----------------------------------------
+ITEM: small CALIFORNIA ROLL
+DETAILS: small CALIFORNIA ROLL with 3 topping choices
+PRICE: $15.00
+
+  CUSTOMIZATIONS:
+    Beef                 x1
+    Shrimp               x2
+    Teriyaki             x1
+
+----------------------------------------
+ITEM: SPRING_ROLLS
+DETAILS: Side dishSPRING_ROLLS
+PRICE: $3.50
+
+----------------------------------------
+ITEM: SMALLSAKE
+DETAILS: SMALLSAKE (ALCOHOLIC)
+PRICE: $3.00
+
+----------------------------------------
+ITEM: LARGEDIET_COKE
+DETAILS: LARGEDIET_COKE (NON_ALCOHOLIC)
+PRICE: $7.00
+
+
+ ✿ ━━━━━━━━━━━━━━━━━━━━━━━━━ ✿
+          ORDER TOTAL: $28.50
+   ✿ ━━━━━━━━━━━━━━━━━━━━━━━━━ ✿
+
+       THANK YOU FOR VISITING!
+          SAKURA SUSHI HOUSE
+       FRESH ROLLS • FINE FLAVORS
+
+  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿  ✿

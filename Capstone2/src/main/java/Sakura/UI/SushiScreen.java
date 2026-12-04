@@ -4,7 +4,6 @@ import Sakura.Enums.ToppingCategory;
 import Sakura.Model.SushiItem;
 import Sakura.Model.Topping;
 import Sakura.Services.PricingService;
-
 import java.math.BigDecimal;
 import java.util.Scanner;
 
