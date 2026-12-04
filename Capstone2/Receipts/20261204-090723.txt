@@ -1,0 +1,48 @@
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+          SAKURA SUSHI HOUSE
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+
+          FRESH ROLLS • FINE FLAVORS
+
+   ✿══════❀══════✿══════❀══════✿
+             ORDER RECEIPT
+   ✿══════❀══════✿══════❀══════✿
+
+Date: 12/04/2026
+Time: 09:07 AM
+
+   ✿══════❀══════✿══════❀══════✿══════❀
+
+✿══════❀══════✿══════❀══════✿══════❀
+ITEM: large SALMON ROLL
+DETAILS: large SALMON ROLL with 5 topping choices
+PRICE: $30.00
+
+  CUSTOMIZATIONS:
+  PREPARATION: RAW_SUSHI
+    Turkey               x2
+    Tuna                 x1
+    Chicken              x1
+    Pork                 x2
+    Soy Sauce            x1
+
+✿══════❀══════✿══════❀══════✿══════❀
+ITEM: MEDIUMASAHI_BEER
+DETAILS: MEDIUMASAHI_BEER (ALCOHOLIC)
+PRICE: $5.50
+
+✿══════❀══════✿══════❀══════✿══════❀
+ITEM: DUMPLINGS
+DETAILS: Side dishDUMPLINGS
+PRICE: $3.50
+
+
+ ✿══════❀══════✿══════❀══════✿
+          ORDER TOTAL: $39.00
+   ✿══════❀══════✿══════❀══════✿
+
+       THANK YOU FOR VISITING!
+          SAKURA SUSHI HOUSE
+       FRESH ROLLS • FINE FLAVORS
+
+  ✿══════❀══════✿══════❀══════✿

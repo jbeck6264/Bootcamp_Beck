@@ -55,7 +55,6 @@ public class ReceiptService {
 
             for (Product product : order.getProducts()) {
 
-                writer.write("✿══════❀══════✿══════❀══════✿══════❀\n");
                 writer.write("ITEM: " + product.getName() + "\n");
                 writer.write("DETAILS: " + product.getDescription() + "\n");
                 writer.write(String.format("PRICE: $%.2f%n",

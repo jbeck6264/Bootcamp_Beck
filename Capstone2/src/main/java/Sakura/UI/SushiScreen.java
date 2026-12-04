@@ -148,6 +148,8 @@ public class SushiScreen {
         System.out.println("  [2] Beef");
         System.out.println("  [3] Lamb");
         System.out.println("  [4] OX");
+        System.out.println("  [5] Pork");
+        System.out.println("  [6] Turkey");
         System.out.println("  [0] Back");
 
         System.out.print("  Choose protein: " + RESET);
@@ -414,6 +416,23 @@ public class SushiScreen {
                         case 4:
                             sushiItem.addTopping(new Topping(
                                 "Ox",
+                                ToppingCategory.MEAT,
+                                pricingService.getProteinToppingPrice(sushiSize),
+                                1
+                            ));
+
+                        case 5:
+                            sushiItem.addTopping(new Topping(
+                                "Pork",
+                                ToppingCategory.MEAT,
+                                pricingService.getProteinToppingPrice(sushiSize),
+                                1
+                            ));
+                            break;
+
+                        case 6:
+                            sushiItem.addTopping(new Topping(
+                                "Turkey",
                                 ToppingCategory.MEAT,
                                 pricingService.getProteinToppingPrice(sushiSize),
                                 1
