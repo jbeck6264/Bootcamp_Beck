@@ -38,11 +38,12 @@ public class HomeScreen {
         System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿");
 
         System.out.println(PINK + BOLD);
-        System.out.println("                  MAIN MENU");
+        System.out.println("              MAIN MENU");
 
         System.out.println(WHITE);
-        System.out.println("              [1] NEW ORDER");
-        System.out.println("              [0] EXIT");
+        System.out.println("       [1] NEW ORDER");
+        System.out.println("       [2] VIEW PAST RECEIPTS");
+        System.out.println("       [0] EXIT");
 
         System.out.println(GOLD);
         System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿");

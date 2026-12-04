@@ -6,6 +6,8 @@ import Sakura.Services.OrderService;
 import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import Sakura.Model.SushiItem;
+import Sakura.Model.Topping;
 
 import static Sakura.UI.ConsoleColors.*;
 
@@ -48,6 +50,16 @@ public class CheckoutScreen {
                 System.out.println(WHITE + "  ITEM: " + product.getName() + RESET);
 
                 System.out.println("  " + product.getDescription());
+
+                if (product instanceof SushiItem sushiItem) {
+
+                    System.out.println("  CUSTOMIZATIONS:");
+
+                    for (Topping topping : sushiItem.getToppings()) {
+                        System.out.println("    - " + topping.getName()
+                            + " x" + topping.getQuantity());
+                    }
+                }
 
                 System.out.printf("  PRICE: $%s%n",
                     product.getPrice().setScale(2,

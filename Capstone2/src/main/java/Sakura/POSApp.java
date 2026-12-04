@@ -21,6 +21,7 @@ public class POSApp {
     private DrinksScreen drinkScreen;
     private SideScreen sideScreen;
     private CheckoutScreen checkoutScreen;
+    private ReceiptViewer receiptViewer;
 
     private OrderService orderService;
     private ReceiptService receiptService;
@@ -35,6 +36,7 @@ public class POSApp {
         drinkScreen = new DrinksScreen(scanner);
         sideScreen = new SideScreen(scanner);
         checkoutScreen = new CheckoutScreen(scanner);
+        receiptViewer = new ReceiptViewer(scanner);
 
         orderService = new OrderService();
         receiptService = new ReceiptService();
@@ -52,6 +54,10 @@ public class POSApp {
 
                 case 1:
                     startNewOrder();
+                    break;
+
+                case 2:
+                    receiptViewer.displayReceipts();
                     break;
 
                 case 0:
