@@ -1,0 +1,40 @@
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+          SAKURA SUSHI HOUSE
+       ✿  ❀  ✿  ❀  ✿  ❀  ✿
+
+          FRESH ROLLS • FINE FLAVORS
+
+   ✿══════❀══════✿══════❀══════✿
+             ORDER RECEIPT
+   ✿══════❀══════✿══════❀══════✿
+
+Date: 12/04/2026
+Time: 10:46 AM
+
+   ✿══════❀══════✿══════❀══════✿══════❀
+
+ITEM: large SPICY TUNA ROLL
+DETAILS: large SPICY TUNA ROLL with 0 topping choices
+PRICE: $12.50
+
+  CUSTOMIZATIONS:
+  PREPARATION: ROLLED_SUSHI
+
+ITEM: LARGEHOT_SAKE
+DETAILS: LARGEHOT_SAKE (ALCOHOLIC)
+PRICE: $7.00
+
+ITEM: MISO_SOUP
+DETAILS: Side dishMISO_SOUP
+PRICE: $3.50
+
+
+ ✿══════❀══════✿══════❀══════✿
+          ORDER TOTAL: $23.00
+   ✿══════❀══════✿══════❀══════✿
+
+       THANK YOU FOR VISITING!
+          SAKURA SUSHI HOUSE
+       FRESH ROLLS • FINE FLAVORS
+
+  ✿══════❀══════✿══════❀══════✿

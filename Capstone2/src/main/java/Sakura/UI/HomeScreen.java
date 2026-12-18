@@ -17,7 +17,7 @@ public class HomeScreen {
 
 
         System.out.println(PINK + BOLD);
-        System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿");
+        System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿══════❀");
 
         System.out.println("       ███████╗ █████╗ ██╗  ██╗██╗   ██╗██████╗  █████╗");
         System.out.println("       ██╔════╝██╔══██╗██║ ██╔╝██║   ██║██╔══██╗██╔══██╗");
@@ -26,7 +26,7 @@ public class HomeScreen {
         System.out.println("       ███████║██║  ██║██║  ██╗╚██████╔╝██║  ██║██║  ██║");
         System.out.println("       ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝");
 
-        System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿");
+        System.out.println(PINK + "  ✿══════❀══════✿══════❀══════✿══════❀══════✿══════❀");
 
         System.out.println(GOLD + BOLD);
         System.out.println("              S U S H I  H O U S E");
