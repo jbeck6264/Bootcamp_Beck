@@ -158,12 +158,12 @@ This project helped strengthen my understanding of Java, object-oriented program
 
 ## Database Inventory
 
-![All 19 vehicles in MySQL Workbench](database-inventory.png)
+![Dealership database table](screenshots/SS%20of%20dealership%20table%20SQL.png)
 
 ## Testing the API with Insomnia
 
-![Successful GET request showing vehicles](all-vehicles-insomnia.png)
+![GET request](screenshots/SS%20of%20GET%20Insomnia.png)
 
 ## Adding a Vehicle
 
-![Successful POST request adding a Ferrari](add-vehicle-insomnia.png)
+![POST request](screenshots/POST%20SS%20Insomnia.png)
