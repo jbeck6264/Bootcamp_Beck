@@ -23,8 +23,12 @@ public class Dealership {
     private String address;
     private String phone;
 
-    @OneToMany
-    @JoinColumn(name = "dealership_id")
+    @ManyToMany
+    @JoinTable(
+        name = "inventory",
+        joinColumns = @JoinColumn(name = "dealership_id"),
+        inverseJoinColumns = @JoinColumn(name = "VIN")
+    )
     private List<Vehicle> vehicles = new ArrayList<>();
 
 }
