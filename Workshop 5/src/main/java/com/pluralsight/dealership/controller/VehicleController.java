@@ -3,10 +3,9 @@ package com.pluralsight.dealership.controller;
 
 import com.pluralsight.dealership.model.Vehicle;
 import com.pluralsight.dealership.service.VehicleService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -22,5 +21,48 @@ public class VehicleController {
     @GetMapping
     public List<Vehicle> getAllVehicles() {
         return vehicleService.getAllVehicles();
+    }
+    @GetMapping("/make")
+    public List<Vehicle> getVehiclesByMake(@RequestParam String make) {
+        return vehicleService.getVehiclesByMake(make);
+    }
+
+    @GetMapping("/model")
+    public List<Vehicle> getVehiclesByModel(@RequestParam String model) {
+        return vehicleService.getVehiclesByModel(model);
+    }
+
+    @GetMapping("/color")
+    public List<Vehicle> getVehiclesByColor(@RequestParam String color) {
+        return vehicleService.getVehiclesByColor(color);
+    }
+
+    @GetMapping("/type")
+    public List<Vehicle> getVehiclesByType(@RequestParam String type) {
+        return vehicleService.getVehiclesByType(type);
+    }
+    @GetMapping("/price")
+    public List<Vehicle> getVehiclesByPrice(
+        @RequestParam BigDecimal minPrice,
+        @RequestParam BigDecimal maxPrice) {
+        return vehicleService.getVehiclesByPrice(minPrice, maxPrice);
+    }
+
+    @GetMapping("/year")
+    public List<Vehicle> getVehiclesByYear(
+        @RequestParam int minYear,
+        @RequestParam int maxYear) {
+        return vehicleService.getVehiclesByYear(minYear, maxYear);
+    }
+
+    @GetMapping("/mileage")
+    public List<Vehicle> getVehiclesByMileage(
+        @RequestParam int minMiles,
+        @RequestParam int maxMiles) {
+        return vehicleService.getVehiclesByMileage(minMiles, maxMiles);
+    }
+    @PostMapping
+    public Vehicle addVehicle(@RequestBody Vehicle vehicle) {
+        return vehicleService.addVehicle(vehicle);
     }
 }

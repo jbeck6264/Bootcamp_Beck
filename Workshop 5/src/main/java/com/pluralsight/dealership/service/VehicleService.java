@@ -46,4 +46,7 @@ public class VehicleService {
     public List<Vehicle> getVehiclesByType(String vehicleType) {
         return vehicleRepository.findByVehicleTypeIgnoreCase(vehicleType);
     }
+    public Vehicle addVehicle(Vehicle vehicle) {
+        return vehicleRepository.save(vehicle);
+    }
 }
