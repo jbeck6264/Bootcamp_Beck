@@ -19,11 +19,8 @@ public class Dealership {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "dealership_id")
     private int dealershipId;
-
     private String name;
-
     private String address;
-
     private String phone;
 
     @OneToMany

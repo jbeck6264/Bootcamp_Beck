@@ -1,4 +1,3 @@
-
 package com.pluralsight.dealership.controller;
 
 import com.pluralsight.dealership.model.Vehicle;
@@ -64,5 +63,17 @@ public class VehicleController {
     @PostMapping
     public Vehicle addVehicle(@RequestBody Vehicle vehicle) {
         return vehicleService.addVehicle(vehicle);
+    }
+    @PutMapping("/{vin}")
+    public Vehicle updateVehicle(@PathVariable int vin, @RequestBody Vehicle vehicle) {
+        return vehicleService.updateVehicle(vin, vehicle);
+    }
+    @DeleteMapping("/{vin}")
+    public void deleteVehicle(@PathVariable int vin) {
+        vehicleService.deleteVehicle(vin);
+    }
+    @GetMapping("/{vin}")
+    public Vehicle getVehicleByVin(@PathVariable int vin) {
+        return vehicleService.getVehicleByVin(vin);
     }
 }

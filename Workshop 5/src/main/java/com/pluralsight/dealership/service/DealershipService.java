@@ -18,4 +18,28 @@ public class DealershipService {
     public List<Dealership> getAllDealerships() {
         return dealershipRepository.findAll();
     }
+    public Dealership addDealership(Dealership dealership) {
+        return dealershipRepository.save(dealership);
+    }
+    public Dealership getDealershipById(int id) {
+        return dealershipRepository.findById(id).orElse(null);
+    }
+    public void deleteDealership(int id) {
+        dealershipRepository.deleteById(id);
+    }
+
+    public Dealership updateDealership(int id, Dealership updatedDealership) {
+
+        Dealership existingDealership = dealershipRepository.findById(id).orElse(null);
+
+        if (existingDealership == null) {
+            return null;
+        }
+
+        existingDealership.setName(updatedDealership.getName());
+        existingDealership.setAddress(updatedDealership.getAddress());
+        existingDealership.setPhone(updatedDealership.getPhone());
+
+        return dealershipRepository.save(existingDealership);
+    }
 }

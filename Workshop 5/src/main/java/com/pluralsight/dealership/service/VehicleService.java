@@ -49,4 +49,14 @@ public class VehicleService {
     public Vehicle addVehicle(Vehicle vehicle) {
         return vehicleRepository.save(vehicle);
     }
+    public Vehicle updateVehicle(int vin, Vehicle vehicle) {
+        vehicle.setVin(vin);
+        return vehicleRepository.save(vehicle);
+    }
+    public void deleteVehicle(int vin) {
+        vehicleRepository.deleteById(vin);
+    }
+    public Vehicle getVehicleByVin(int vin) {
+        return vehicleRepository.findById(vin).orElse(null);
+    }
 }
