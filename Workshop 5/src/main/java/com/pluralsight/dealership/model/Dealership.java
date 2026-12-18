@@ -30,6 +30,4 @@ public class Dealership {
     @JoinColumn(name = "dealership_id")
     private List<Vehicle> vehicles = new ArrayList<>();
 
-    public Dealership() {
-    }
 }
